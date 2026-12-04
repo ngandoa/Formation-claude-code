@@ -1,0 +1,9 @@
+test_liste_vide (test_statistiques.TestMoyenne.test_liste_vide) ... ok
+test_note_invalide (test_statistiques.TestMoyenne.test_note_invalide) ... ok
+test_trois_etudiants (test_statistiques.TestMoyenne.test_trois_etudiants) ... ok
+test_un_etudiant (test_statistiques.TestMoyenne.test_un_etudiant) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

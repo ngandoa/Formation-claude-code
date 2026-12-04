@@ -1,0 +1,30 @@
+test_liste_vide (test_statistiques.TestMoyenne.test_liste_vide) ... ERROR
+test_note_invalide (test_statistiques.TestMoyenne.test_note_invalide) ... FAIL
+test_trois_etudiants (test_statistiques.TestMoyenne.test_trois_etudiants) ... ok
+test_un_etudiant (test_statistiques.TestMoyenne.test_un_etudiant) ... ok
+
+======================================================================
+ERROR: test_liste_vide (test_statistiques.TestMoyenne.test_liste_vide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_05_Sous_Agents/03_LAB_ETUDIANT/gestion-etudiants/tests/test_statistiques.py", line 14, in test_liste_vide
+    calculer_moyenne([])
+    ~~~~~~~~~~~~~~~~^^^^
+  File "/mnt/data/TeachMeMore_Module_05_Sous_Agents/03_LAB_ETUDIANT/gestion-etudiants/statistiques.py", line 3, in calculer_moyenne
+    return sum(notes) / len(notes)
+           ~~~~~~~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+FAIL: test_note_invalide (test_statistiques.TestMoyenne.test_note_invalide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_05_Sous_Agents/03_LAB_ETUDIANT/gestion-etudiants/tests/test_statistiques.py", line 17, in test_note_invalide
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=1, errors=1)

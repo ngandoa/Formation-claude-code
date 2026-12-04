@@ -1,0 +1,18 @@
+---
+- name: Verifier le lab TeachMeMore
+  hosts: lab
+  gather_facts: false
+  become: false
+  tasks:
+    - name: Verifier la presence du Dockerfile
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/../Dockerfile"
+      register: dockerfile
+    - name: Confirmer la presence du Dockerfile
+      ansible.builtin.assert:
+        that:
+          - dockerfile.stat.exists
+        fail_msg: "Dockerfile manquant : corriger le lab."
+    - name: Afficher le bilan du controle
+      ansible.builtin.debug:
+        msg: "Le Dockerfile est present. Aucune infrastructure distante modifiee."

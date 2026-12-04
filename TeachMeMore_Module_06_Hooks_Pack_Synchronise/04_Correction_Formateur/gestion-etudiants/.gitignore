@@ -1,0 +1,5 @@
+.env
+.env.local
+secrets/
+.claude/hook-logs/
+__pycache__/
