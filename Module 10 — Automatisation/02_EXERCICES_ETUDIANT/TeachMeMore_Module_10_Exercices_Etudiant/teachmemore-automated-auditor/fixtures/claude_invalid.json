@@ -1,0 +1,17 @@
+{
+  "type": "result",
+  "result": "Analyse terminée",
+  "structured_output": {
+    "project": "teachmemore-demo",
+    "status": "review",
+    "findings": [
+      {
+        "id": "F-001",
+        "severity": "unknown",
+        "file": "services.py",
+        "message": "problème",
+        "recommendation": "corriger"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+name: Validate Automated Auditor
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Mock audit (no API calls)
+        run: python audit_runner.py --mock fixtures/claude_valid.json --output reports/audit.json
+      - name: Publish report
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-report
+          path: reports/audit.json
