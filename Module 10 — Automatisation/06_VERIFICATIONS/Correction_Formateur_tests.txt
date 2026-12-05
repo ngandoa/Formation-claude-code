@@ -1,0 +1,24 @@
+Exit code: 0
+
+STDOUT:
+Rapport validé : /tmp/tmpgfqtrllr/report.json — 1 constat(s)
+
+STDERR:
+test_absent_structured_output (test_audit.TestValidator.test_absent_structured_output) ... ok
+test_atomic_report (test_audit.TestValidator.test_atomic_report) ... ok
+test_command_mock_failure (test_audit.TestValidator.test_command_mock_failure) ... ÉCHEC AUDIT : Gravité inconnue : unknown
+ok
+test_command_mock_success (test_audit.TestValidator.test_command_mock_success) ... ok
+test_correct_payload (test_audit.TestValidator.test_correct_payload) ... ok
+test_duplicate_ids (test_audit.TestValidator.test_duplicate_ids) ... ok
+test_empty_status_inconsistent (test_audit.TestValidator.test_empty_status_inconsistent) ... ok
+test_invalid_keeps_existing_report (test_audit.TestValidator.test_invalid_keeps_existing_report) ... ok
+test_missing_field (test_audit.TestValidator.test_missing_field) ... ok
+test_no_mutation (test_audit.TestValidator.test_no_mutation) ... ok
+test_severity_unknown (test_audit.TestValidator.test_severity_unknown) ... ok
+test_valid_finding (test_audit.TestValidator.test_valid_finding) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.003s
+
+OK

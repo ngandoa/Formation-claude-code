@@ -1,0 +1,142 @@
+Exit code: 1
+
+STDOUT:
+ÉCHEC AUDIT : Compléter produce_report
+ÉCHEC AUDIT : Compléter produce_report
+
+STDERR:
+test_absent_structured_output (test_audit.TestValidator.test_absent_structured_output) ... ERROR
+test_atomic_report (test_audit.TestValidator.test_atomic_report) ... ERROR
+test_command_mock_failure (test_audit.TestValidator.test_command_mock_failure) ... ok
+test_command_mock_success (test_audit.TestValidator.test_command_mock_success) ... FAIL
+test_correct_payload (test_audit.TestValidator.test_correct_payload) ... ERROR
+test_duplicate_ids (test_audit.TestValidator.test_duplicate_ids) ... ERROR
+test_empty_status_inconsistent (test_audit.TestValidator.test_empty_status_inconsistent) ... ERROR
+test_invalid_keeps_existing_report (test_audit.TestValidator.test_invalid_keeps_existing_report) ... ERROR
+test_missing_field (test_audit.TestValidator.test_missing_field) ... ERROR
+test_no_mutation (test_audit.TestValidator.test_no_mutation) ... ERROR
+test_severity_unknown (test_audit.TestValidator.test_severity_unknown) ... ERROR
+test_valid_finding (test_audit.TestValidator.test_valid_finding) ... ERROR
+
+======================================================================
+ERROR: test_absent_structured_output (test_audit.TestValidator.test_absent_structured_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 24, in test_absent_structured_output
+    validate_envelope({"result": "pas de sortie structurée"})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_atomic_report (test_audit.TestValidator.test_atomic_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 58, in test_atomic_report
+    result = produce_report(example(), path)
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/audit_runner.py", line 16, in produce_report
+    raise NotImplementedError("Compléter produce_report")
+NotImplementedError: Compléter produce_report
+
+======================================================================
+ERROR: test_correct_payload (test_audit.TestValidator.test_correct_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 17, in test_correct_payload
+    self.assertEqual(validate_envelope(example())["project"], "teachmemore-demo")
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_duplicate_ids (test_audit.TestValidator.test_duplicate_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 41, in test_duplicate_ids
+    validate_envelope(bad)
+    ~~~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_empty_status_inconsistent (test_audit.TestValidator.test_empty_status_inconsistent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 47, in test_empty_status_inconsistent
+    validate_envelope(bad)
+    ~~~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_invalid_keeps_existing_report (test_audit.TestValidator.test_invalid_keeps_existing_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 66, in test_invalid_keeps_existing_report
+    produce_report({"structured_output": {}}, path)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/audit_runner.py", line 16, in produce_report
+    raise NotImplementedError("Compléter produce_report")
+NotImplementedError: Compléter produce_report
+
+======================================================================
+ERROR: test_missing_field (test_audit.TestValidator.test_missing_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 35, in test_missing_field
+    validate_envelope(bad)
+    ~~~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_no_mutation (test_audit.TestValidator.test_no_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 52, in test_no_mutation
+    validate_envelope(payload)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_severity_unknown (test_audit.TestValidator.test_severity_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 29, in test_severity_unknown
+    validate_envelope(bad)
+    ~~~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+ERROR: test_valid_finding (test_audit.TestValidator.test_valid_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 20, in test_valid_finding
+    self.assertEqual(validate_envelope(example())["findings"][0]["severity"], "medium")
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/validator.py", line 13, in validate_envelope
+    raise NotImplementedError("Compléter validate_envelope")
+NotImplementedError: Compléter validate_envelope
+
+======================================================================
+FAIL: test_command_mock_success (test_audit.TestValidator.test_command_mock_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m10_test_Exercices_Etudiant/teachmemore-automated-auditor/tests/test_audit.py", line 72, in test_command_mock_success
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+FAILED (failures=1, errors=10)

@@ -1,0 +1,51 @@
+
+test_classement_et_exaequo (test_services.TestGestionEtudiants.test_classement_et_exaequo) ... ERROR
+test_fiche_existante (test_services.TestGestionEtudiants.test_fiche_existante) ... ok
+test_fiche_inexistante (test_services.TestGestionEtudiants.test_fiche_inexistante) ... ok
+test_id_invalide (test_services.TestGestionEtudiants.test_id_invalide) ... ok
+test_liste_vide (test_services.TestGestionEtudiants.test_liste_vide) ... ERROR
+test_lister_copie (test_services.TestGestionEtudiants.test_lister_copie) ... ok
+test_moyenne (test_services.TestGestionEtudiants.test_moyenne) ... ok
+test_rapport (test_services.TestGestionEtudiants.test_rapport) ... ERROR
+
+======================================================================
+ERROR: test_classement_et_exaequo (test_services.TestGestionEtudiants.test_classement_et_exaequo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/tests/test_services.py", line 28, in test_classement_et_exaequo
+    self.assertEqual([x["nom"] for x in services.classement()], ["Charlie", "Alice", "Diane", "Bob"])
+                                        ~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/services.py", line 26, in classement
+    raise NotImplementedError("TODO : trier par note décroissante puis nom croissant")
+NotImplementedError: TODO : trier par note décroissante puis nom croissant
+
+======================================================================
+ERROR: test_liste_vide (test_services.TestGestionEtudiants.test_liste_vide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/tests/test_services.py", line 33, in test_liste_vide
+    self.assertEqual(services.classement(), [])
+                     ~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/services.py", line 26, in classement
+    raise NotImplementedError("TODO : trier par note décroissante puis nom croissant")
+NotImplementedError: TODO : trier par note décroissante puis nom croissant
+
+======================================================================
+ERROR: test_rapport (test_services.TestGestionEtudiants.test_rapport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/tests/test_services.py", line 36, in test_rapport
+    rapport = services.rapport_classe()
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/services.py", line 35, in rapport_classe
+    for rang, e in enumerate(classement(), 1):
+                             ~~~~~~~~~~^^
+  File "/mnt/data/TeachMeMore_Module_07_MCP/03_Lab_Etudiant/teachmemore-mcp/services.py", line 26, in classement
+    raise NotImplementedError("TODO : trier par note décroissante puis nom croissant")
+NotImplementedError: TODO : trier par note décroissante puis nom croissant
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+FAILED (errors=3)
+
+EXIT=1

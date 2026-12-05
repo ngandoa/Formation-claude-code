@@ -1,0 +1,6 @@
+VALID code=0
+Rapport validé : reports/check.json — 1 constat(s)
+
+INVALID code=2
+ÉCHEC AUDIT : Gravité inconnue : unknown
+

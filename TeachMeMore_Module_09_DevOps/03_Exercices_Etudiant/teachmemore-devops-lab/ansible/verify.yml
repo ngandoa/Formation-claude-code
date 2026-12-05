@@ -1,5 +1,0 @@
----
-- name: Verifier le lab TeachMeMore
-  hosts: lab
-  # TODO : lecture seule, sans privilege et sans modification systeme
-  tasks: []

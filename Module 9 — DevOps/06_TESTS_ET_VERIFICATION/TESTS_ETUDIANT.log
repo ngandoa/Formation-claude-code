@@ -1,0 +1,109 @@
+test_ansible_controle_sans_privilege (test_lab.ConfigurationStatique.test_ansible_controle_sans_privilege) ... FAIL
+test_ci_tests_python (test_lab.ConfigurationStatique.test_ci_tests_python) ... FAIL
+test_compose_healthcheck (test_lab.ConfigurationStatique.test_compose_healthcheck) ... FAIL
+test_compose_lecture_seule (test_lab.ConfigurationStatique.test_compose_lecture_seule) ... FAIL
+test_compose_port_local (test_lab.ConfigurationStatique.test_compose_port_local) ... FAIL
+test_docker_pas_de_copie_integrale (test_lab.ConfigurationStatique.test_docker_pas_de_copie_integrale) ... FAIL
+test_docker_utilisateur_non_root (test_lab.ConfigurationStatique.test_docker_utilisateur_non_root) ... FAIL
+test_copie_des_donnees (test_lab.Metier.test_copie_des_donnees) ... FAIL
+test_liste_vide (test_lab.Metier.test_liste_vide) ... ERROR
+test_moyenne (test_lab.Metier.test_moyenne) ... FAIL
+test_total (test_lab.Metier.test_total) ... ok
+
+======================================================================
+ERROR: test_liste_vide (test_lab.Metier.test_liste_vide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 17, in test_liste_vide
+    self.assertEqual(statistiques([]), {"total": 0, "moyenne": None})
+                     ~~~~~~~~~~~~^^^^
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/services.py", line 13, in statistiques
+    return {"total": len(source), "moyenne": sum(e["note"] for e in source) / len(source)}
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+FAIL: test_ansible_controle_sans_privilege (test_lab.ConfigurationStatique.test_ansible_controle_sans_privilege)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 40, in test_ansible_controle_sans_privilege
+    self.assertIn("become: false", data)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'become: false' not found in '---\n- name: Verifier le lab TeachMeMore\n  hosts: lab\n  # TODO : lecture seule, sans privilege et sans modification systeme\n  tasks: []\n'
+
+======================================================================
+FAIL: test_ci_tests_python (test_lab.ConfigurationStatique.test_ci_tests_python)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 37, in test_ci_tests_python
+    self.assertIn("python -m unittest discover -s tests -v", read(".github/workflows/ci.yml"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'python -m unittest discover -s tests -v' not found in 'name: Validate\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Placeholder\n        run: echo "TODO tests"\n'
+
+======================================================================
+FAIL: test_compose_healthcheck (test_lab.ConfigurationStatique.test_compose_healthcheck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 33, in test_compose_healthcheck
+    self.assertIn("healthcheck:", read("compose.yaml"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'healthcheck:' not found in 'services:\n  web:\n    build: .\n    ports:\n      - "8080:8080"\n    # TODO: port lié à 127.0.0.1, healthcheck, filesystem lecture seule\n'
+
+======================================================================
+FAIL: test_compose_lecture_seule (test_lab.ConfigurationStatique.test_compose_lecture_seule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 35, in test_compose_lecture_seule
+    self.assertIn("read_only: true", read("compose.yaml"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'read_only: true' not found in 'services:\n  web:\n    build: .\n    ports:\n      - "8080:8080"\n    # TODO: port lié à 127.0.0.1, healthcheck, filesystem lecture seule\n'
+
+======================================================================
+FAIL: test_compose_port_local (test_lab.ConfigurationStatique.test_compose_port_local)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 31, in test_compose_port_local
+    self.assertIn("127.0.0.1:8080:8080", read("compose.yaml"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '127.0.0.1:8080:8080' not found in 'services:\n  web:\n    build: .\n    ports:\n      - "8080:8080"\n    # TODO: port lié à 127.0.0.1, healthcheck, filesystem lecture seule\n'
+
+======================================================================
+FAIL: test_docker_pas_de_copie_integrale (test_lab.ConfigurationStatique.test_docker_pas_de_copie_integrale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 29, in test_docker_pas_de_copie_integrale
+    self.assertNotIn("COPY . .", read("Dockerfile"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'COPY . .' unexpectedly found in 'FROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nCMD ["python", "app.py"]\n# TODO : exécuter sans root et réduire les fichiers copiés.\n'
+
+======================================================================
+FAIL: test_docker_utilisateur_non_root (test_lab.ConfigurationStatique.test_docker_utilisateur_non_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 27, in test_docker_utilisateur_non_root
+    self.assertIn("USER app", read("Dockerfile"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'USER app' not found in 'FROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nCMD ["python", "app.py"]\n# TODO : exécuter sans root et réduire les fichiers copiés.\n'
+
+======================================================================
+FAIL: test_copie_des_donnees (test_lab.Metier.test_copie_des_donnees)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 21, in test_copie_des_donnees
+    self.assertEqual(ETUDIANTS[0]["note"], 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 15
+
+======================================================================
+FAIL: test_moyenne (test_lab.Metier.test_moyenne)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/m9_verify/student/teachmemore-devops-lab/tests/test_lab.py", line 15, in test_moyenne
+    self.assertEqual(statistiques()["moyenne"], 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10.0 != 15
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+FAILED (failures=9, errors=1)

@@ -1,0 +1,67 @@
+Étudiant : Échecs attendus
+le "/mnt/data/TeachMeMore_Module_08_Kit_Etudiant_Complet/02_LAB_ETUDIANT/gestion-etudiants/tests/test_services.py", line 49, in test_statistiques_liste_vide
+    self.assertEqual(statistiques([]), {"effectif": 0, "moyenne": None, "classement": []})
+                     ~~~~~~~~~~~~^^^^
+  File "/mnt/data/TeachMeMore_Module_08_Kit_Etudiant_Complet/02_LAB_ETUDIANT/gestion-etudiants/services.py", line 29, in statistiques
+    return {"effectif": len(etudiants), "moyenne": moyenne(etudiants), "classement": classement(etudiants)}
+                                                   ~~~~~~~^^^^^^^^^^^
+  File "/mnt/data/TeachMeMore_Module_08_Kit_Etudiant_Complet/02_LAB_ETUDIANT/gestion-etudiants/services.py", line 8, in moyenne
+    return sum(e["note"] for e in etudiants) / len(etudiants)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+FAIL: test_classement_descendant_et_egalite (test_services.TestServices.test_classement_descendant_et_egalite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_08_Kit_Etudiant_Complet/02_LAB_ETUDIANT/gestion-etudiants/tests/test_services.py", line 21, in test_classement_descendant_et_egalite
+    self.assertEqual([x["nom"] for x in classement(self.classe)], ["Charlie", "Alice", "Diane", "Bob"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Bob', 'Alice', 'Diane', 'Charlie'] != ['Charlie', 'Alice', 'Diane', 'Bob']
+
+First differing element 0:
+'Bob'
+'Charlie'
+
+- ['Bob', 'Alice', 'Diane', 'Charlie']
++ ['Charlie', 'Alice', 'Diane', 'Bob']
+
+======================================================================
+FAIL: test_identifiant_invalide (test_services.TestServices.test_identifiant_invalide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_08_Kit_Etudiant_Complet/02_LAB_ETUDIANT/gestion-etudiants/tests/test_services.py", line 33, in test_identifiant_invalide
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_recherche_retour_copie (test_services.TestServices.test_recherche_retour_copie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/TeachMeMore_Module_08_Kit_Etudiant_Complet/02_LAB_ETUDIANT/gestion-etudiants/tests/test_services.py", line 41, in test_recherche_retour_copie
+    self.assertEqual(self.classe[0]["note"], 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 15
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+FAILED (failures=3, errors=2)
+
+Correction : Réussite
+test_classement_descendant_et_egalite (test_services.TestServices.test_classement_descendant_et_egalite) ... ok
+test_classement_retour_copies (test_services.TestServices.test_classement_retour_copies) ... ok
+test_classement_vide (test_services.TestServices.test_classement_vide) ... ok
+test_identifiant_invalide (test_services.TestServices.test_identifiant_invalide) ... ok
+test_moyenne_liste_vide (test_services.TestServices.test_moyenne_liste_vide) ... ok
+test_moyenne_normale (test_services.TestServices.test_moyenne_normale) ... ok
+test_recherche_absent (test_services.TestServices.test_recherche_absent) ... ok
+test_recherche_existant (test_services.TestServices.test_recherche_existant) ... ok
+test_recherche_retour_copie (test_services.TestServices.test_recherche_retour_copie) ... ok
+test_statistiques_liste_vide (test_services.TestServices.test_statistiques_liste_vide) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK

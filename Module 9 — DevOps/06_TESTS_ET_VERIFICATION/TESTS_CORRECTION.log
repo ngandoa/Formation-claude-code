@@ -1,0 +1,16 @@
+test_ansible_controle_sans_privilege (test_lab.ConfigurationStatique.test_ansible_controle_sans_privilege) ... ok
+test_ci_tests_python (test_lab.ConfigurationStatique.test_ci_tests_python) ... ok
+test_compose_healthcheck (test_lab.ConfigurationStatique.test_compose_healthcheck) ... ok
+test_compose_lecture_seule (test_lab.ConfigurationStatique.test_compose_lecture_seule) ... ok
+test_compose_port_local (test_lab.ConfigurationStatique.test_compose_port_local) ... ok
+test_docker_pas_de_copie_integrale (test_lab.ConfigurationStatique.test_docker_pas_de_copie_integrale) ... ok
+test_docker_utilisateur_non_root (test_lab.ConfigurationStatique.test_docker_utilisateur_non_root) ... ok
+test_copie_des_donnees (test_lab.Metier.test_copie_des_donnees) ... ok
+test_liste_vide (test_lab.Metier.test_liste_vide) ... ok
+test_moyenne (test_lab.Metier.test_moyenne) ... ok
+test_total (test_lab.Metier.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK

@@ -1,0 +1,1 @@
+# Aucune dependance tierce : Python 3 standard suffit.

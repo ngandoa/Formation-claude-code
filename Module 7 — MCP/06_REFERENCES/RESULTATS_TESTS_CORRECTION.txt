@@ -1,0 +1,16 @@
+
+test_classement_et_exaequo (test_services.TestGestionEtudiants.test_classement_et_exaequo) ... ok
+test_fiche_existante (test_services.TestGestionEtudiants.test_fiche_existante) ... ok
+test_fiche_inexistante (test_services.TestGestionEtudiants.test_fiche_inexistante) ... ok
+test_id_invalide (test_services.TestGestionEtudiants.test_id_invalide) ... ok
+test_liste_vide (test_services.TestGestionEtudiants.test_liste_vide) ... ok
+test_lister_copie (test_services.TestGestionEtudiants.test_lister_copie) ... ok
+test_moyenne (test_services.TestGestionEtudiants.test_moyenne) ... ok
+test_rapport (test_services.TestGestionEtudiants.test_rapport) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+
+EXIT=0
